@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>peripherals</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <nav class="nav">
+          <div class="nav-logo"></div>
+          <ul class="nav-nav">
+            <li id="nav-home"><a href="#">Home</a></li>
+            <li id="nav-products"><a href="#">Products</a></li>
+            <li id="nav-choose"><a href="#">Why Choose Us</a></li>
+          </ul>
+          <div class="header-user"></div>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-card">
+          <div class="hero-card_text">
+          <h1>Welcome to a Better Setup</h1>
+          <p>Clean, reliable peripherals designed for <br />everyday use</p>
+          </div>
+          <div class="hero-card_ui">
+          <img src="./images/hero.png" alt="hero-image" />
+          <button>Sign in / Register</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="products">
+        <section class="products-text">
+          <h2>All Products</h2>
+          <p>Browse our full collection and find what fits you needs.</p>
+        </section>
+        <section  class="products-categories">
+          <button v-for="category in categories" :key="category.id" 
+          :style="{backgroundColor: category.color, color:category.colorText}" class="category-button">{{category.name}}</button>
+        </section>
+        <section class="products-cards">
+          <div v-for="product in products" 
+          :key="products" class="products-cards_main">
+            <img :src="product.image" alt="product" />
+            <div class="products-cards_main_text">
+              <h3>{{product.name}}</h3>
+              <p>{{product.description}}</p>
+            </div>
+            <div class="products-cards_main_buttons">
+              <button :style="{backgroundColor: categoryStyle(product.category)}" class="category-button_card">
+                {{product.category}}
+              </button>
+              <p>More...</p>
+            </div>
+          </div>
+          <!-- <div class="products-cards_more">
+            <div class="products-cards_more_text">
+              <h3>{{product.name}}</h3>
+              <p>{{product.description}}</p>
+            </div>
+            <div class="products-cards_more_tagimg">
+              <ul>
+                <li>{{product.tags}}</li>
+              </ul>
+              <img :src="product.image" alt="product" />
+            </div>
+            <button class="category-button_card">{{product.category}}</button>
+            <p>More...</p>
+          </div> -->
+        </section>
+
+        <section class="choose">
+          <div class="choose-text">
+            <h2>Why Choose Us?</h2>
+            <p>
+              We provide high-quality peripherals <br />
+              designed for performance, comfort, and<br />
+              durability. Our goal is to offer reliable<br />
+              products with a seamless shopping<br />
+              experience.
+            </p>
+          </div>
+          <!-- <div class="choose-card">
+            <h3>{{reason.title}}</h3>
+            <p>{{reason.text}}</p>
+            <img :src="reason.image" alt="image" />
+          </div>
+        </section> -->
+
+        <footer>
+          <p>© 2026 Peripheral Store | Designed by Leandro Lasala</p>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
