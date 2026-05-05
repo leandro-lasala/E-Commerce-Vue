@@ -2,7 +2,7 @@
     margin:0;
     padding: 0;
     box-sizing: border-box;
-    border: solid red 1px;
+    /* border: solid red 1px; */
     font-family: "Crimson Text", serif;
     list-style: none;
     text-decoration: none
@@ -199,10 +199,19 @@ header {
 }
 
 .products-cards_main_buttons {
-  display: flex;
-  justify-content: space-between;
+   display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
   align-items: center;
+  justify-items: center;
 }
+
+.more-text {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
 
 .products-cards_main_buttons button {
   width: 100px;
@@ -231,6 +240,22 @@ header {
   color: #000000;
   font-size: 13px;
   cursor: pointer;
+}
+
+.buy-btn {
+  padding: 10px;
+  background-color: #0e5c2c;
+  color: white;
+  border: none;
+  border-radius: 1px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: Poppins;
+  font-size: 14px;
+}
+
+.buy-btn:hover {
+  background-color: #24a836;
 }
 
 

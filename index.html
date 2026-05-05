@@ -59,7 +59,8 @@
               <button :style="{backgroundColor: categoryStyle(product.category)}" class="category-button_card">
                 {{product.category}}
               </button>
-              <p>More...</p>
+              <button @click="addToCart(product)" class="buy-btn">🛒 Add Cart</button>
+              <p class="more-text">More...</p>
             </div>
           </div>
           <!-- <div class="products-cards_more">
