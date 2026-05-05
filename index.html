@@ -20,15 +20,46 @@
             <li id="nav-products"><a href="#">Products</a></li>
             <li id="nav-choose"><a href="#">Why Choose Us</a></li>
           </ul>
-          <div class="header-user"></div>
+          <div class="header-cart">
+            <button @click="toggleCart" class="cart-button">
+             🛒 Cart <span v-if="cartCount > 0" class="cart-count">{{cartCount}}</span>
+             </button>
+          </div>
         </nav>
       </header>
 
+<!-- ---------------------------------modal--------------------- -->
+    <div v-if="showCart" class="cart-modal">
+  <div class="cart-modal-content">
+    <div class="cart-modal-header">
+      <h2>My Cart</h2>
+      <button @click="toggleCart" class="close-cart">✕</button>
+    </div>
+
+    <div v-if="cart.length === 0" class="cart-empty">
+      <p>🛒 Your cart is empty</p>
+    </div>
+
+    <div v-else class="cart-items">
+      <div v-for="item in cart" :key="item.id" class="cart-item">
+        <h4>{{ item.name }}</h4>
+        <p>Cantidad: {{ item.quantity }}</p>
+        <p>Precio: ${{ item.price }}</p>
+        <button @click="removeFromCart(item.id)" class="remove-btn">Eliminar</button>
+      </div>
+    </div>
+    <div v-if="cart.length > 0" class="cart-footer">
+  <button @click="clearCart" class="clear-cart-btn">Empty Cart</button>
+</div>
+  </div>
+</div>
+
+
+<!-- ---------------------------------HERO--------------------- -->
       <section class="hero">
         <div class="hero-card">
           <div class="hero-card_text">
           <h1>Welcome to a Better Setup</h1>
-          <!-- <h1>PRUEBA DE QUE ANDA GIT 2222</h1> -->
           <p>Clean, reliable peripherals designed for <br />everyday use</p>
           </div>
           <div class="hero-card_ui">
@@ -37,7 +68,7 @@
           </div>
         </div>
       </section>
-
+<!-- ---------------------------------PRODUCTOS--------------------- -->
       <main class="products">
         <section class="products-text">
           <h2>All Products</h2>
@@ -77,7 +108,7 @@
             <button class="category-button_card">{{product.category}}</button>
             <p>More...</p>
           </div> -->
-        </section>
+        <!-- </section>
 
         <section class="choose">
           <div class="choose-text">
@@ -89,7 +120,7 @@
               products with a seamless shopping<br />
               experience.
             </p>
-          </div>
+          </div> -->
           <!-- <div class="choose-card">
             <h3>{{reason.title}}</h3>
             <p>{{reason.text}}</p>
